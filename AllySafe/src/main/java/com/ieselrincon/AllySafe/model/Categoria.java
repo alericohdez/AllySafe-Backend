@@ -15,8 +15,8 @@ import lombok.NoArgsConstructor;
 public class Categoria {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_alergeno")
-    private Integer idAlergeno;
+    @Column(name = "id_categoria")
+    private Integer idCategoria;
 
     @NotBlank(message = "El nombre es obligatorio")
     @Column(nullable = false, length = 50)
