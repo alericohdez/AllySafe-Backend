@@ -7,11 +7,16 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.HashSet;
+import java.util.Set;
+
 @Entity
 @Table(name = "Usuario")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+
+
 public class Usuario {
 
     @Id
@@ -31,4 +36,12 @@ public class Usuario {
     @NotBlank(message = "La contraseña es obligatoria")
     @Column(nullable = false, length = 50)
     private String contrasena;
+
+    @ManyToMany
+    @JoinTable(
+            name = "Usuario_Alergeno",
+            joinColumns = @JoinColumn(name = "id_usuario"),
+            inverseJoinColumns = @JoinColumn(name = "id_alergeno")
+    )
+    private Set<Alergeno> alergenos = new HashSet<>();
 }
