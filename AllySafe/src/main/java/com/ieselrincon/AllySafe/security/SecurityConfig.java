@@ -27,11 +27,12 @@ public class SecurityConfig {
                                 "/api/usuarios/login",
                                 "/api/usuarios/registro",
                                 "/api/usuarios/**",
-                                "/api/alimento/listar",
+                                "/api/alimento/**",
                                 "/api/categoria/listar",
                                 "/api/alergeno/listar").permitAll()
                         .anyRequest().authenticated()
                 )
+
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
