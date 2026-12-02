@@ -1,6 +1,7 @@
 package com.ieselrincon.AllySafe.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -21,10 +22,12 @@ public class AlimentoAlergeno {
     @Column(name = "es_traza")
     private boolean esTraza;
 
+    @NotNull(message = "El alimento es obligatorio")
     @ManyToOne(optional = false)
     @JoinColumn(name = "id_alimento", nullable = false)
     private Alimento alimento;
 
+    @NotNull(message = "El alérgeno es obligatorio")
     @ManyToOne(optional = false)
     @JoinColumn(name = "id_alergeno", nullable = false)
     private Alergeno alergeno;
